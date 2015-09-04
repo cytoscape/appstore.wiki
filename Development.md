@@ -1,0 +1,114 @@
+# Developing App Store
+
+## How requests are handled
+
+```
+         ||             |                               |                    |                    |            ||
+Request=>|| ==Apache==> | == sites-enabled/appstore ==> | == django.wsgi ==> | == settings.py ==> | == urls.py ||
+         ||             |                               |                    |                    |            ||
+```
+
+ 1. An HTTP request is made to the Apache server.
+ 1. Apache looks in ```/etc/apache2/sites-enabled``` to see how to handle the request. The ```appstore``` configuration file is set to handle requests made to ```http://apps.cytoscape.org```.
+ 1. ```appstore``` tells Apache to use mod_wsgi. mod_wsgi runs a Python interpreter within Apache. ```appstore``` tells mod_wsgi to start Python with ```/var/www/CyAppStore/django.wsgi```.
+ 1. ```django.wsgi``` starts the Django library. It also tells Django the location of ```settings.py```, which Django needs to start the site.
+ 1. ```settings.py``` contains the location of ```urls.py``` (defined in the ```ROOT_URLCONF``` variable), which is a list of URLs (in the form of regular expressions) and the Python functions that handle them.
+ 1. ```urls.py``` in the top directory of the App Store merely imports additional URLs from each Django app. It dispatches the request to the appropriate function that is designated to handle requests for a given URL. Functions are defined in the ```views.py``` file in each Django app.
+ 1. The handler function returns with a processed HTML page.
+
+## Debugging
+
+1. __/etc/apache2/sites-enabled/appstore__
+
+  This file tells Apache and mod_wsgi where to find the site. The most important line is this:
+  
+    ```
+WSGIScriptAlias / /var/www/CyAppStore/django.wsgi
+```
+
+    This tells Apache and mod_wsgi where to locate the site code. Make sure the path to ```django.wsgi``` is correct.
+
+1. __/var/www/CyAppStore/django.wsgi__
+
+    This file invokes Django's WSGI handler. It needs to correctly reference ```settings.py``` to start the site. Make sure these two lines are correct:
+  
+    ```
+SITE_PARENT_DIR = '/var/www'
+SITE_DIR = filejoin(SITE_PARENT_DIR, 'CyAppStore')
+```
+
+    To check if these variables are being defined correctly, you can launch a separate Python interpreter and enter these lines:
+
+    ```
+from os.path import join as filejoin
+SITE_PARENT_DIR = '/var/www'
+SITE_DIR = filejoin(SITE_PARENT_DIR, 'CyAppStore')
+```
+
+    Then check if the variables ```SITE_PARENT_DIR``` and ```SITE_DIR``` are correct.
+
+1. __/var/www/CyAppStore/settings.py__
+
+    This file is pretty complicated. But if you've checked everything at this point, here's some ways to pinpoint problems in ```settings.py```.
+    a. If you're getting an HTTP 500 error, you can get the stack trace by turning on debug mode then reloading the page. Note that debug mode exposes sensitive information about the site to the public. Make sure to keep debug mode off as much as possible. Change to following line to ```True```:
+
+    ```
+DEBUG = False
+```
+
+    a. You can poke at the code by running a Python shell. Enter this command at the shell prompt in the same directory as ```settings.py```:
+
+    ```
+python manage.py shell
+```
+
+    You can check to see if the site's code is working correctly without having debug mode on. For example, to see if the list of all apps is working,  enter this into the Python interpreter:
+
+    ```
+from apps.models import App
+App.objects.all()
+```
+
+   a. The SQL database settings are specified by the ```DATABASES``` variable:
+   
+    ```
+DATABASES = {
+        'default': deploy_database
+}
+```
+
+   Make sure that ```'default'``` is pointing to te correct dictionary:
+
+    ```
+deploy_database = {
+        'ENGINE':   'django.db.backends.mysql',
+        'NAME':     ...
+        'USER':     ...,
+        'PASSWORD': ...
+}
+```
+
+   a. If you're getting database errors, enter this command at the shell prompt in the same directory as ```settings.py```:
+
+    ```
+python manage.py dbshell
+```
+   If you're able to get a SQL prompt, that means Django can connect to the SQL database.
+
+   a. If you make changes to a Python file but you're not seeing the changes taking effect, you may have to delete all the ```.pyc``` files. To do so, type this:
+   
+    ```
+make svnclean
+```
+
+## Tips
+
+ * You can reindex the text search engine with this command:
+ ```
+make index
+```
+
+ * If you edit any Python files and need it to be refreshed by Apache, you will need to remove all pyc files:
+ ```
+make nopyc
+```
