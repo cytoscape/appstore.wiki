@@ -83,7 +83,8 @@ python manage.py test_geoip
 
 ___Note___: this script can only be run __after__ the Django project has been configured.
 
-= Migration =
+
+## Migration
 
 If you want to move the App Store to another machine, here is what to do:
 
@@ -101,16 +102,18 @@ If you want to move the App Store to another machine, here is what to do:
     * Free text search reindexing: the crob job should run `make index` in the App Store directory.
 
  1. Take a snapshot of the database using `mysqldump` then load it to the new machine's database:
+    
+    Run this on the old machine:
 
     ```
-# Run this on the old machine
 mysqldump -u USER_NAME DB_NAME > CyAppStoreDbDump.sql
-
-# Transfer CyAppStoreDbDump.sql from the old to new machine
-
-Run this on the new machine:
-
 ```
+    Transfer CyAppStoreDbDump.sql from the old to new machine
+
+
+    Run this on the new machine:
+
+    ```
 mysql -u USER_NAME DB_NAME < CyAppStoreDbDump.sql
 ```
 
