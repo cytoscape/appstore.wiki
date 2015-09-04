@@ -34,8 +34,10 @@
 App submissions will principally test the manifest file. The following snippets are for jars created with the manifest files listed below.
 
 To create an empty jar with just a given manifest, first make sure to have an empty file in the current directory. This is because `jar` requires at least one input file (besides the manifest) to create a jar. Run this command to create the jar:
+
 ```
-jar cmf manifest jar-name.jar empty```
+jar cmf manifest jar-name.jar empty
+```
 
 ### Empty manifest test
 
@@ -46,6 +48,7 @@ This should fail: no `Cytoscape-App-Name` in the manifest.
 This should fail: no `Cytoscape-App-Version` in the manifest.
 
 Manifest:
+
 ```
 Cytoscape-App-Name: blah
 ```
@@ -55,6 +58,7 @@ Cytoscape-App-Name: blah
 This should fail: no `Cytoscape-API-Compatibility` in the manifest.
 
 Manifest:
+
 ```
 Cytoscape-App-Name: blah
 Cytoscape-App-Version: 1.0
@@ -70,6 +74,7 @@ Cytoscape-App-Version: 1.0
  * The new app page must have the submitter's email address listed as an editor.
 
 Manifest:
+
 ```
 Cytoscape-App-Name: blah
 Cytoscape-App-Version: 1.0
@@ -81,12 +86,12 @@ Cytoscape-API-Compatibility: 3.0
 This should succeed and not require admin approval. It should still send an email to the admin about the submission.
 
 Manifest:
+
 ```
 Cytoscape-App-Name: blah
 Cytoscape-App-Version: 2.0
 Cytoscape-API-Compatibility: 3.0
 ```
-
 
 ### Simple app test: no authorization
 
@@ -97,6 +102,7 @@ Submit the jar with the same manifest as above but under a different, non-admin 
 This should fail: no `Bundle-Name`.
 
 Manifest:
+
 ```
 Bundle-SymbolicName: blah
 ```
@@ -106,6 +112,7 @@ Bundle-SymbolicName: blah
 This should fail: no `Bundle-Version`.
 
 Manifest:
+
 ```
 Bundle-SymbolicName: blah
 Bundle-Name: blah
@@ -116,6 +123,7 @@ Bundle-Name: blah
 This should fail: no Cytoscape packages in `Import-Package`.
 
 Manifest:
+
 ```
 Bundle-SymbolicName: blah
 Bundle-Name: blah
@@ -128,6 +136,7 @@ Import-Package: xyz,abc
 This should fail: no Cytoscape packages in `Import-Package`.
 
 Manifest:
+
 ```
 Bundle-SymbolicName: blah
 Bundle-Name: blah
@@ -142,6 +151,7 @@ This should succeed.
  - The minimum Cytoscape version __must__ be `3.5`.
 
 Manifest:
+
 ```
 Bundle-SymbolicName: blah
 Bundle-Name: blah
@@ -155,6 +165,7 @@ Import-Package: org.cytoscape.a;version="(3.0,4]",
 This should succeed and ask for a pom and Javadocs.
 
 Manifest:
+
 ```
 Bundle-SymbolicName: blah
 Bundle-Name: blah
@@ -169,6 +180,7 @@ Export-Package: blah
 Delete an existing release. Then try to submit an app that depends on it. This should fail.
 
 Manifest:
+
 ```
 Bundle-SymbolicName: blah
 Bundle-Name: blah
@@ -183,6 +195,7 @@ Cytoscape-App-Dependencies: GeneMANIA;3.0.0.beta1
 Submission should succeed. After submission, GeneMANIA and ClueGO must list blah as a dependency.
 
 Manifest:
+
 ```
 Bundle-SymbolicName: blah
 Bundle-Name: blah
