@@ -20,6 +20,10 @@ In this guide, you will learn how to deploy these software as a collection of co
 * GeoIP
 * Apache 2 with MOD_WSGI
 
+#### Container 3
+
+* Data Container
+
 ## System Requirements
 
 * Docker 1.8+
@@ -42,7 +46,16 @@ This repository contains all source code and setting files ___except___ some cre
 * /maven-app-repo-settings.xml
 
 
-## Prepare Deployment Target
+## Step-by-step Guide to Run Docker Containers
+
+### 1. Clone repository
+To build the images with proper credentials, you need to clone this repository and edit some files.
+
+```
+git clone 
+```
+
+### Prepare Deployment Target
 
 ## Building
 
