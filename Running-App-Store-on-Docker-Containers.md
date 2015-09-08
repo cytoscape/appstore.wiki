@@ -1,15 +1,34 @@
 ## Introduction
 This is a system administrator's guide to deploy new App Store instance as a collection of Docker containers.
 
+### Architecture
+
+Cytoscape App Store uses following software stack:
+
+* Apache 2 HTTP Server
+* Django Python web framework
+* MySQL
+* GeoIP library
+
+In this guide, you will learn how to deploy these software as a collection of containers.
+
+#### Container 1
+* MySQL
+
+#### Container 2
+* Django
+* GeoIP
+* Apache 2 with MOD_WSGI
+
 ## System Requirements
 
 * Docker 1.8+
 * Docker-Compose 1.4+
 * Docker-Machine 0.4+
 
-You can install all of these requirements by using Docker Toolbox:
+You can install all of these required software by using Docker Toolbox:
 
-* [Docker Tookbox](https://www.docker.com/toolbox)
+* [Docker Toolbox](https://www.docker.com/toolbox)
 
 ## Prepare Configuration Data Files
 This repository contains all source code and setting files ___except___ some credentials.  You must get the files from consortium members.  They are:
