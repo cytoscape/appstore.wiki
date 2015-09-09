@@ -70,16 +70,32 @@ docker-compose build
 
 ### AWS
 
-#### Overview
-1. Create instance using Docker-Machine
-1. ```docker-compose build```
-1. ```docker-compose up```
-1. ```docker exec -it appstore_mysql_1 /bin/bash``` where _appstore_mysql_1_ is the container name of MySQL DB.
-1. Run the following commands:
+#### Quick Start Guide
+1. Install [Docker Toolbox](https://www.docker.com/toolbox) on your machine
+1. Clone this repository and ```cd appstore```
+1. Get all credentials from admins (Alex, Kei, or Barry)
+1. Create EC2 instance using Docker-Machine
+1. Run ```docker-compose build```
+1. Run ```docker-compose up```
+1. SSH to the container: ```docker exec -it appstore_mysql_1 /bin/bash``` where _appstore_mysql_1_ is the container name of MySQL DB.
+1. Run the following commands to load database into the App Store:
 
     ```
 cd /var/lib/mysql
 mysql -u root --password=DB_PASSWORD cyappstore < dump.sql
+```
+
+1. Create initial index
+
+    ```
+docker exec -it appstore_appstore_1 /bin/bash
+```
+
+    then
+
+    ```
+cd /var/www/CyAppStore
+make index
 ```
 
 ### GCP
