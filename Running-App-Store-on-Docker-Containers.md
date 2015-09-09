@@ -64,7 +64,6 @@ This repository contains all source code and setting files ___except___ some cre
 
 And you also need to edit ```docker-compose.yml``` file to provide database user information.
 
-
 ## Step-by-step Guide to Run Docker Containers
 
 ### Common steps for all deployment targets
@@ -101,6 +100,7 @@ eval "$(docker-machine env dev)"
 (TBD)
 
 ### Initialize the App Store
+1. Write down your Docker host IP address and register it to Google API.  This is required because App store uses Google OAuth2 for user authentication. Ask Alex for more details.  
 1. Run ```docker-compose build```  This builds new containers and fetch initial data into your Docker host.  This takes a while...
 1. Run ```docker-compose -d up``` to start the containers in the background.
 1. SSH to the container: 
