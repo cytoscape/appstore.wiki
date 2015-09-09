@@ -66,18 +66,27 @@ docker-compose build
 ```
 ## Deployment
 
+### Common steps for all deployment targets
+1. Install [Docker Toolbox](https://www.docker.com/toolbox) on your machine
+1. Clone this repository and ```cd appstore```
+1. Get all credentials from admins (Alex, Kei, or Barry)
+
 ### Local
+(TBD)
 
 ### AWS
 
 #### Quick Start Guide
-1. Install [Docker Toolbox](https://www.docker.com/toolbox) on your machine
-1. Clone this repository and ```cd appstore```
-1. Get all credentials from admins (Alex, Kei, or Barry)
-1. Create EC2 instance using Docker-Machine
+1. Create EC2 instance using ___Docker Machine___.  Edit and use *aws_create.sh* script if necessary.
 1. Run ```docker-compose build```
 1. Run ```docker-compose up```
-1. SSH to the container: ```docker exec -it appstore_mysql_1 /bin/bash``` where _appstore_mysql_1_ is the container name of MySQL DB.
+1. SSH to the container: 
+
+    ```
+docker exec -it appstore_mysql_1 /bin/bash
+```
+
+where _appstore_mysql_1_ is the container name of MySQL DB.
 1. Run the following commands to load database into the App Store:
 
     ```
