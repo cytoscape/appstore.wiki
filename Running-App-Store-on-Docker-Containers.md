@@ -1,28 +1,44 @@
 ## Introduction
-This is a system administrator's guide to deploy new App Store instance as a collection of Docker containers.
+This is a system administrator's guide to deploy new App Store instance as a collection of [Docker](https://www.docker.com/) containers.
 
-### Architecture
+## Architecture
 
-Cytoscape App Store uses following software stack:
+_Cytoscape App Store_ uses the following software stack:
 
-* Apache 2 HTTP Server
+* Apache 2 HTTP Server with [mod_wsgi](https://github.com/GrahamDumpleton/mod_wsgi)
 * Django Python web framework
 * MySQL
 * GeoIP library
 
-In this guide, you will learn how to deploy these software as a collection of containers.
+In this guide, you will learn how to deploy these software as a collection of containers __without writing lots of setting files!__.
 
-#### Container 1
+### Containers
+New App Store uses [Docker Compose](https://docs.docker.com/compose/) to define this multi-container application.  There are three containers for the App Store:
+
+#### Container 1: Database for Django
+
 * MySQL
 
-#### Container 2
+This container uses official MySQL v5.6 image.  Database will be provided from the _data volume container_.
+
+#### Container 2: Main Django App
+
 * Django
 * GeoIP
 * Apache 2 with MOD_WSGI
 
-#### Container 3
+The main application server.  Currently it uses Python 2.7.10 as the base image.
+
+#### Container 3: Data Volumen Container
 
 * Data Container
+
+This is only for data.  The following data will be provided from this image:
+
+* /var/lib/mysql - MySQL database
+* /var/www/CyAppStore/media - all JARs and images for the actual Cytoscape Apps
+
+Initial data will be downloaded from Amazon S3.
 
 ## System Requirements
 
@@ -35,6 +51,7 @@ You can install all of these required software by using Docker Toolbox:
 * [Docker Toolbox](https://www.docker.com/toolbox)
 
 ## Prepare Configuration Data Files
+
 This repository contains all source code and setting files ___except___ some credentials.  You must get the files from consortium members.  They are:
 
 * /conf/apikeys.py
@@ -45,31 +62,21 @@ This repository contains all source code and setting files ___except___ some cre
 * /conf/paths.py
 * /maven-app-repo-settings.xml
 
+And you also need to edit ```docker-compose.yml``` file to provide database user information.
+
 
 ## Step-by-step Guide to Run Docker Containers
-
-### 1. Clone repository
-To build the images with proper credentials, you need to clone this repository and edit some files.
-
-```
-git clone 
-```
-
-### Prepare Deployment Target
-
-## Building
-
-```
-git clone git@github.com:cytoscape/appstore.git
-cd appstore
-docker-compose build
-```
-## Deployment
 
 ### Common steps for all deployment targets
 1. Install [Docker Toolbox](https://www.docker.com/toolbox) on your machine
 1. Clone this repository and ```cd appstore```
 1. Get all credentials from admins (Alex, Kei, or Barry)
+1. Copy those files into the following locations:
+
+    * /credentials - all _conf_ files
+    * /maven-app-repo-settings.xml
+
+1. Edit __docker_compose.yml__ using information in __credentials/dbs.py__
 
 ### Platform Dependent Instruction
 This protocol uses _Docker Machine_ for all target platforms.  Please read [official document](https://docs.docker.com/machine/) to understand how Docker Machine works.
@@ -124,3 +131,11 @@ make index
 ```
 
 Now the App Store is ready.  Type the IP address of your Docker host on your browser to start using new App Store.
+
+## Automatic Backup and Re-Indexing
+
+### Backup
+(TBD)
+
+### Indexing
+(TBD)
