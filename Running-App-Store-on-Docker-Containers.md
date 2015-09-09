@@ -29,7 +29,7 @@ This container uses official MySQL v5.6 image.  Database will be provided from t
 
 The main application server.  Currently it uses Python 2.7.10 as the base image.
 
-#### Container 3: Data Volumen Container
+#### Container 3: Data Volume Container
 
 * Data Container
 
