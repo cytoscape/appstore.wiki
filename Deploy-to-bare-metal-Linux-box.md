@@ -15,3 +15,16 @@ Docker downloads several large images from hub.  Make sure the machine has enoug
 * Follow [this guide](https://docs.docker.com/compose/install/)
 
 ### Clone repository
+
+* ```git clone https://github.com/cytoscape/appstore.wiki.git```
+
+### Get credentials
+
+* Ask admin about this file.
+* ```scp YOURID@YOURSERVER://path/to/credential/credentials.zip APP_STORE_HOME/```
+* ```unzip credentials.zip```
+* ```cp credentials/docker-compose.yml ./```
+
+### Build images
+
+* ```docker-compose build```
