@@ -149,7 +149,23 @@ Do this only when it is necessary.  Usually, you don't have to go inside the con
 ## Automatic Backup and Re-Indexing
 
 ### Backup
-(TBD)
+Since new App Store is running on Docker containers, backup means copying data from the container to local file system and store it in safe place.  Here is how:
+
+#### MySQL Database
+You can run the following command to dump entire MySQL database into local file.
+
+```
+docker exec -t appstore_mysql_1 mysqldump -u root --password=PW cyappstore > appstore_backup.sql
+```
+
+Simply move __appstore_backup.sql__ file to other file server as a database backup.
+
+#### Media Files
+All of the data files, including app JAR files, screenshots, etc, are stored in ```/var/www/CyAppStore/media``` directory.  As of September 23 2015, the directory size is about 5GB.  Run the following command to create a compressed archive of the directory:
+
+```
+
+```  
 
 ### Indexing
 When someone submit a new app, it will be stored in the server and the details will be saved in the MySQL database.  However, it will not appear in the search result because indexing is a manual process.  To solve this issue, admin should setup a cron job to re-index apps.
