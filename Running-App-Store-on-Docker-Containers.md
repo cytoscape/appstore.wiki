@@ -1,9 +1,9 @@
 ## Introduction
-This is a system administrator's guide to deploy new App Store instance as a collection of [Docker](https://www.docker.com/) containers.
+This is a site administrator's guide to deploy new Cytoscape App Store instance as a collection of [Docker](https://www.docker.com/) containers.
 
 ## Architecture
 
-_Cytoscape App Store_ uses the following software stack:
+___Cytoscape App Store___ uses the following software stack:
 
 * Apache 2 HTTP Server with [mod_wsgi](https://github.com/GrahamDumpleton/mod_wsgi)
 * Django Python web framework
@@ -44,7 +44,7 @@ Initial data will be downloaded from Amazon S3.
 
 * Docker 1.8+
 * Docker-Compose 1.4+
-* Docker-Machine 0.4+
+* Docker-Machine 0.4+ (Optional)
 
 You can install all of these required software by using Docker Toolbox:
 
@@ -138,4 +138,6 @@ Now the App Store is ready.  Type the IP address of your Docker host on your bro
 (TBD)
 
 ### Indexing
-(TBD)
+When someone submit a new app, it will be stored in the server and the details will be saved in the MySQL database.  However, it will not appear in the search result because indexing is a manual process.  To solve this issue, admin should setup a cron job to re-index apps.
+
+1.
