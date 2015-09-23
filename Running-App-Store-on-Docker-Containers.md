@@ -140,4 +140,16 @@ Now the App Store is ready.  Type the IP address of your Docker host on your bro
 ### Indexing
 When someone submit a new app, it will be stored in the server and the details will be saved in the MySQL database.  However, it will not appear in the search result because indexing is a manual process.  To solve this issue, admin should setup a cron job to re-index apps.
 
-1.
+1. Go into cron hourly directory
+    ```
+cd /etc/cron.hourly
+```
+1. Create job as a shell script
+    ```
+sudo vi appstore_reindex.sh
+```
+
+   ```
+#!/bin/bash
+docker exec -it appstore_appstore_1 make index
+```
