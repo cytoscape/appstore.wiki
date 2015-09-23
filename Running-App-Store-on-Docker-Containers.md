@@ -132,6 +132,20 @@ make index
 
 Now the App Store is ready.  Type the IP address of your Docker host on your browser to start using new App Store.
 
+
+## Go Inside the Containers
+If you need to check the status of the containers from inside, you can ssh to those:
+
+1. SSH to the Docker host (e.g. apps-dev.cytoscape.org)
+2. Execute Bash shell in the container: 
+    * MySQL Server: ```docker exec -it appstore_mysql_1 /bin/bash```
+    * Django Server: ```docker exec -it appstore_appstore_1 /bin/bash```
+
+Do this only when it is necessary.  Usually, you don't have to go inside the containers after startup.
+
+## Get Data from the Data Volume
+
+ 
 ## Automatic Backup and Re-Indexing
 
 ### Backup
