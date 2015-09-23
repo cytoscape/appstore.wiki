@@ -8,6 +8,8 @@ Welcome to Cytoscape App Store repository.  This is the guide for administrators
 * Administrator's Guide
 
 ## Developer Guide
+
 * Setting Up a new instance of the store
-    * [As Docker Containers]()
+    * [As Docker Containers](Running-App-Store-on-Docker-Containers)
+    * As physical servers
 * Developer's guide
