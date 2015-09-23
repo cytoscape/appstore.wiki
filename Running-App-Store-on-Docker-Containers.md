@@ -163,9 +163,19 @@ Simply move __appstore_backup.sql__ file to other file server as a database back
 #### Media Files
 All of the data files, including app JAR files, screenshots, etc, are stored in ```/var/www/CyAppStore/media``` directory.  As of September 23 2015, the directory size is about 5GB.  Run the following command to create a compressed archive of the directory:
 
+1. Make a backup directory on the Docker host
+    ```
+cd /data
+mkdir backup
 ```
 
-```  
+1. Create tar ball from the Data Volume Container
+    ```
+docker run --volumes-from appstore_data_1 -v /data/backup:/backup ubuntu tar cvf /backup/appstore_media.tar /var/www/CyAppStore/media
+```
+
+This command creates a tar ball undeer ```/data/backup``` directory.  Simply move this file to a safe place.
+
 
 ### Indexing
 When someone submit a new app, it will be stored in the server and the details will be saved in the MySQL database.  However, it will not appear in the search result because indexing is a manual process.  To solve this issue, admin should setup a cron job to re-index apps.
