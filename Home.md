@@ -1,15 +1,13 @@
-(Under construction!)
-
 # Cytoscape App Store
 
-Welcome to Cytoscape App Store repository.  This is the guide for administrators and developers of the App Store.
+## Introduction
+Welcome to Cytoscape App Store repository.  This is the guide for administrators and developers of the [Cytoscape App Store](http://apps.cytoscape.org/).
 
-## Contents
-
-### Store Administration
+## Store Administration
 
 * Administrator's Guide
 
-### Developer Guide
+## Developer Guide
 * Setting Up a new instance of the store
+    * [As Docker Containers]()
 * Developer's guide
