@@ -114,20 +114,13 @@ docker exec -it appstore_mysql_1 /bin/bash
 
     ```
 cd /var/lib/mysql
-mysql -u root --password=DB_PASSWORD cyappstore < dump.sql
+mysql -u root --password=DB_PASSWORD cyappstore < dump-latest.sql
 ```
 
 1. Create initial index
 
     ```
-docker exec -it appstore_appstore_1 /bin/bash
-```
-
-    then
-
-    ```
-cd /var/www/CyAppStore
-make index
+docker exec -it appstore_appstore_1 make index
 ```
 
 Now the App Store is ready.  Type the IP address of your Docker host on your browser to start using new App Store.
