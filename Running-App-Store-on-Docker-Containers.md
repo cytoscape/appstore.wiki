@@ -201,4 +201,7 @@ Both of the data files are stored in external backup server as gzipped tarballs.
 
 ### Data Volumes
 Although all applications (Django and MySQL) are running as Docker containers, the following data files are saved in _data volumes_
+
+### Log Files
+
   
