@@ -186,3 +186,19 @@ sudo vi appstore_reindex.sh
 #!/bin/bash
 docker exec -it appstore_appstore_1 make index
 ```
+
+## Disaster Recovery
+
+Current Cytoscape App Store instance running at UCSD Ideker Lab has backups of:
+
+* MySQL Database - all details and metadata of the Apps
+* _media_ directory - Actual files for the apps, such as screenshots, Jar file, etc.
+
+Both of the data files are stored in external backup server as gzipped tarballs. As long as these files are safe, we can rebuild the whole new app store instance by following these steps.
+
+### Rebuild new instance from backup files
+(TBD)
+
+### Data Volumes
+Although all applications (Django and MySQL) are running as Docker containers, the following data files are saved in _data volumes_
+  
