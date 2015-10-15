@@ -187,6 +187,23 @@ sudo vi appstore_reindex.sh
 docker exec -it appstore_appstore_1 make index
 ```
 
+# Maintenance
+## Reboot
+To reboot the Docker host machine, you need to stop all containers safely:
+
+```
+cd /data/appstore
+docker-compose stop
+```
+
+Now reboot the machine.
+
+``` 
+cd /data/appstore
+docker-compose start
+```
+
+
 ## Disaster Recovery
 
 Current Cytoscape App Store instance running at UCSD Ideker Lab has backups of:
