@@ -196,7 +196,8 @@ cd /data/appstore
 docker-compose stop
 ```
 
-Now reboot the machine.
+Now reboot the Docker host machine.  After restart, you need to restart the containers:
+
 
 ``` 
 cd /data/appstore
