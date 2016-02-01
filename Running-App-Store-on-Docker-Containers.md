@@ -1,6 +1,8 @@
 ## Introduction
 This is a site administrator's guide to deploy new Cytoscape App Store instance as a collection of [Docker](https://www.docker.com/) containers.
 
+To stop and restart the Docker containers, skip to the [Maintenance](#maintenance) section below.
+
 ## Architecture
 
 ___Cytoscape App Store___ uses the following software stack:
