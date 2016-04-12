@@ -205,7 +205,7 @@ Now reboot the Docker host machine.  After restart, you need to restart the cont
 
 ``` 
 cd /data/appstore
-docker-compose up
+docker-compose up -d
 ```
 
 ### Check the status of the application
@@ -224,7 +224,12 @@ appstore_appstore_1   ./run.sh                Up       0.0.0.0:80->80/tcp
 appstore_data_1       true                    Exit 0
 appstore_mysql_1      /entrypoint.sh mysqld   Up       3306/tcp
 ```
+If you find appstore container's status is "Exit", you can type the following to try again:
 
+```
+docker-compose stop
+docker-compose up -d
+```
 
 ## Disaster Recovery
 
