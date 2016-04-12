@@ -190,7 +190,9 @@ docker exec -it appstore_appstore_1 make index
 ```
 
 # Maintenance
-## Reboot
+
+## Reboot the application
+
 To reboot the Docker host machine, you need to stop all containers safely:
 
 ```
@@ -203,7 +205,24 @@ Now reboot the Docker host machine.  After restart, you need to restart the cont
 
 ``` 
 cd /data/appstore
-docker-compose start
+docker-compose up
+```
+
+### Check the status of the application
+After restart, you can check the status of the app with the following command:
+
+```
+docker-compose ps
+```
+
+If everything is normal, you can see the status like this:
+
+```
+       Name                  Command          State          Ports
+-------------------------------------------------------------------------
+appstore_appstore_1   ./run.sh                Up       0.0.0.0:80->80/tcp
+appstore_data_1       true                    Exit 0
+appstore_mysql_1      /entrypoint.sh mysqld   Up       3306/tcp
 ```
 
 
