@@ -1,7 +1,7 @@
 ## Introduction
 This is a site administrator's guide to deploy new Cytoscape App Store instance as a collection of [Docker](https://www.docker.com/) containers.
 
-(Warning: This setup is likely stale, and is not supported.)
+*Warning: This setup is likely stale, and is not supported.* Find the typical installation instructions [here](http://wiki.cytoscape.org/AppStore).
 
 To stop and restart the Docker containers, skip to the [Maintenance](#maintenance) section below.
 
