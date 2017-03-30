@@ -56,7 +56,7 @@ You can install all of these required software by using Docker Toolbox:
 
 ## Prepare Configuration Data Files
 
-This repository contains all source code and setting files ___except___ some credentials.  You must get the files from consortium members.  They are:
+This repository contains all source code and setting files ___except___ some credentials.  If you are hosting the Cytoscape app content, you can get the files from consortium members. If you are setting up a new instance (without prior content), then you can use the templates provided in the /conf/ dir. These files are:
 
 * /conf/apikeys.py
 * /conf/dbs.py
