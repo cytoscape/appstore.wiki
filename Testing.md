@@ -43,60 +43,6 @@ jar cmf manifest jar-name.jar empty
 
 This should fail: no `Cytoscape-App-Name` in the manifest.
 
-### Simple app test: no version
-
-This should fail: no `Cytoscape-App-Version` in the manifest.
-
-Manifest:
-
-```
-Cytoscape-App-Name: blah
-```
-
-### Simple app test: no API compatibility
-
-This should fail: no `Cytoscape-API-Compatibility` in the manifest.
-
-Manifest:
-
-```
-Cytoscape-App-Name: blah
-Cytoscape-App-Version: 1.0
-```
-
-### Simple app test: new app
-
- * This should succeed and require adding a new app page.
- * After submission, the admin should receive an email about the submission. It should be listed in the Pending Apps page.
- * Go back to the "Confirmation" page, then click "No, cancel it". It should no longer be listed in Pending Apps.
- * Resubmit the app, and accept it. It should successfully create an app page.
- * An email from the account in `conf/emails.py/EMAIL_ADDR` should have been sent to the app author confirming the app.
- * The new app page must have the submitter's email address listed as an editor.
-
-Manifest:
-
-```
-Cytoscape-App-Name: blah
-Cytoscape-App-Version: 1.0
-Cytoscape-API-Compatibility: 3.0
-```
-
-### Simple app test: new release
-
-This should succeed and not require admin approval. It should still send an email to the admin about the submission.
-
-Manifest:
-
-```
-Cytoscape-App-Name: blah
-Cytoscape-App-Version: 2.0
-Cytoscape-API-Compatibility: 3.0
-```
-
-### Simple app test: no authorization
-
-Submit the jar with the same manifest as above but under a different, non-admin account. Submission should be rejected.
-
 ### OSGi bundle: no name
 
 This should fail: no `Bundle-Name`.
