@@ -49,17 +49,15 @@ The App Store requires the following software packages. If you're on a Mac, this
 
 Note that the versions specified here are not mandatory. They only indicate the version with which I've tested the App Store.
 
- * Python 2.6
- * xapian 1.2.13 (free-text searching)
- * xapian-bindings 1.2.13
-   * This package is not available through Homebrew. The package must be [[http://oligarchy.co.uk/xapian/1.2.13/xapian-bindings-1.2.13.tar.gz|downloaded]] and installed manually. When running the `configure` script, make sure to add the `--with-python` argument: `./configure --with-python`
+ * Python 3.6
+ * Haystack 2.2
+ * Whoosh 2.7.4
  * libjpeg 8d (used by PIL)
  * libpng 1.5.14 (also used by PIL)
- * GeoIP 1.4.8 (converts IP addresses to geographical locations)
 
 The following Python packages are also required. Each can be installed with `pip install`. If you don't have `pip`, type: `easy_install pip`.
 
- * Django 1.4.5
+ * Django 1.8.5
  * MySQL-Python (aka MySQLdb; can be installed with Debian/Ubuntu's package manager; Django uses this to connect to the MySQL database)
  * PIL 1.1.7 (can be installed with Debian/Ubuntu's package manager; needed to scale icon and screenshot image files)
    * PIL __must__ be built the JPEG support. At the end of PIL's installation, you'll see a printout titled `PIL 1.1.7 SETUP SUMMARY`. This must list JPEG as supported.
