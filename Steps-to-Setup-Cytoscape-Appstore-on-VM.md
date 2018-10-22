@@ -12,7 +12,7 @@
 * Install social-auth-app-django using pip3 install.
 * Install zlib1g-dev using apt-get install. 
 * Install Pillow using pip3 install Pillow.
-* Install Xapian core and Xapian bindings as root following the instructions given on : https://xapian.org/docs/install.html after downloading Xapian -core and xapian -bindings from https://xapian.org/download 
+* Install Xapian core and Xapian bindings as root following the instructions given on : https://xapian.org/docs/install.html after downloading Xapian -core and xapian -bindings from https://xapian.org/download (**Note**: Using Haystack instead. Documentation is not yet updated.)
 * Setting up MySQL database server: install the required development packages for MySQL using “apt-get install python-dev libmysqlclient-dev”
 * pip install MySQL-python
 * Install mod_wsgi for python 3  using command : sudo apt-get install python3-pip apache2 libapache2-mod-wsgi-py3
