@@ -5,7 +5,7 @@ Welcome to Cytoscape App Store repository.  This is the guide for administrators
 
 ## Store Administration
 
-* Administrator's Guide
+* [Administrator's Guide](../Administrator's-Guide)
 
 ## Developer Guide
 
