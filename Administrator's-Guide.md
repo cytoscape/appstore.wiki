@@ -6,6 +6,12 @@
   * Todd Clopine tclopine[at]eng.ucsd.edu
   * Ian Kaufman ikaufman[at]eng.ucsd.edu
 
+## Emergency things to try (pending proper administrator)
+> Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock
+  1. sudo service apache restart
+  1. sudo service mysql restart
+  1. hold breathe while attempting to reloading page...
+
 ## _Contact Us_ emails
 
 When a user fills out the form on the "Contact Us" page, the site sends an email to the site administrator's email address (defined in ```conf.emails.CONTACT_EMAIL```). This email is sent out by the automated email account defined in ```conf.emails.EMAIL_HOST_USER```. Thus, when the administrator receives the email, it will be from the automated email account, ''not'' from the user who filled out the "Contact Us" form. The first line in the email contains the user's email address.
