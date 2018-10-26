@@ -10,7 +10,7 @@
 > Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock
   1. sudo service apache restart
   1. sudo service mysql restart
-  1. hold breathe while attempting to reloading page...
+  1. hold breath while attempting to reloading page...
 
 ## _Contact Us_ emails
 
