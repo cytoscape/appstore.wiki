@@ -14,7 +14,7 @@
 * Install Pillow using pip3 install Pillow.
 * Install Xapian core and Xapian bindings as root following the instructions given on : https://xapian.org/docs/install.html after downloading Xapian -core and xapian -bindings from https://xapian.org/download (**Note**: Using Haystack instead. Documentation is not yet updated.)
 * Setting up MySQL database server: install the required development packages for MySQL using “apt-get install python-dev libmysqlclient-dev”
-* pip install MySQL-python (MySQL-python does not support python3. we need to use python-mysqldb or mysqlclient instead)
+* pip install MySQL-python (**Note**:MySQL-python does not support python3. we need to use python-mysqldb or mysqlclient instead)
 * Install mod_wsgi for python 3  using command : sudo apt-get install python3-pip apache2 libapache2-mod-wsgi-py3
 *  Added django.setup() in /var/www/CyAppStore/django.wsgi after declaring settings.
 * Copy appstore.conf from another instance and update (if necessary):
