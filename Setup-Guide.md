@@ -45,7 +45,7 @@
 
 ## Software Dependencies
 
-The App Store requires the following software packages. If you're on a Mac, this can be installed with [[http://mxcl.github.io/homebrew/|Homebrew]]. If you're on Linux, use your distribution's package manager.
+The App Store requires the following software packages. If you're on a Mac, this can be installed with [Homebrew](http://mxcl.github.io/homebrew/). If you're on Linux, use your distribution's package manager.
 
 Note that the versions specified here are not mandatory. They only indicate the version with which I've tested the App Store.
 
