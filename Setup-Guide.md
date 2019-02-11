@@ -117,16 +117,17 @@ If you want to move the App Store to another machine, here is what to do:
     Run this on the old machine:
 
     ```
-mysqldump -u USER_NAME DB_NAME > CyAppStoreDbDump.sql
-```
-    Transfer CyAppStoreDbDump.sql from the old to new machine
+    mysqldump -u USER_NAME DB_NAME > CyAppStoreDbDump.sql
+    ```
+
+    Transfer CyAppStoreDbDump.sql from the old to new machine:
 
 
     Run this on the new machine:
 
     ```
-mysql -u USER_NAME DB_NAME < CyAppStoreDbDump.sql
-```
+    mysql -u USER_NAME DB_NAME < CyAppStoreDbDump.sql
+    ```
 
  1. Create an entry in Apache's `sites-enabled` directory for the App Store. Use the old machine's entry if necessary.
 
