@@ -12,4 +12,4 @@ Welcome to Cytoscape App Store repository.  This is the guide for administrators
 * Setting Up a new instance of the store
     * As physical servers
 * Developer's guide
-* Known issues: *beware* the Docker instance was an experiment. We were never able to get the Lucene Indexer to work across multiple containers, so we ditched it and returned to the [direct installation instance](http://wiki.cytoscape.org/AppStore).
+* Known issues: *beware* the Docker instance was an experiment. We were never able to get the Lucene Indexer to work across multiple containers, so we ditched it and returned to the direct installation instance.
