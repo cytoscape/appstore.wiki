@@ -2,7 +2,8 @@
 
 ## Points of Contact
 * Server Hosting and Network: JSOE in Computer Science building at UCSD - 132.239.8.177
-  * Rachel Hassett rhassett[at]eng.ucsd.edu ** Seemed primary admin for system
+  * Willy Markuske wmarkuske[at]ucsd.edu ** Primary admin
+  * Rachel Hassett rhassett[at]eng.ucsd.edu ** JSOE primary admin
   * Todd Clopine tclopine[at]eng.ucsd.edu
   * Ian Kaufman ikaufman[at]eng.ucsd.edu
 
