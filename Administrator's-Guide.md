@@ -13,12 +13,6 @@
   1. sudo service mysql restart
   1. hold breath while attempting to reloading page...
 
-## _Contact Us_ emails
-
-When a user fills out the form on the "Contact Us" page, the site sends an email to the site administrator's email address (defined in ```conf.emails.CONTACT_EMAIL```). This email is sent out by the automated email account defined in ```conf.emails.EMAIL_HOST_USER```. Thus, when the administrator receives the email, it will be from the automated email account, ''not'' from the user who filled out the "Contact Us" form. The first line in the email contains the user's email address.
-
-When responding to _Contact Us_ emails, remember to change the reply address to the user's email address.
-
 ## 2.x plugin submissions
 
 2.x plugins are managed by UCSD's chianti server. When a developer submits a 2.x plugin, it goes to chianti, __not__ to the App Store. When a plugin submission is approved, plugins.xml is updated, and an automatic email is sent by Barry.
