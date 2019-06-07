@@ -13,6 +13,12 @@
   1. sudo service mysql restart
   1. hold breath while attempting to reloading page...
 
+## Search is not working...
+Try remaking the index, by running the following command in the top-level dir:
+```
+make index
+```
+
 ## 2.x plugin submissions
 
 2.x plugins are managed by UCSD's chianti server. When a developer submits a 2.x plugin, it goes to chianti, __not__ to the App Store. When a plugin submission is approved, plugins.xml is updated, and an automatic email is sent by Barry.
