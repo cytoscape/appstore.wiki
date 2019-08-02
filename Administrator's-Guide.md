@@ -10,9 +10,9 @@
   1. hold breath while attempting to reloading page...
 
 ## Search is not working...
-Try remaking the index, by running the following command in the top-level dir:
+Try rebuilding the index by running the following command in the top-level dir:
 ```
-make index
+python3 manage.py rebuild_index
 ```
 
 ## App submissions
