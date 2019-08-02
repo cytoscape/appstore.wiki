@@ -1,5 +1,3 @@
-# Developing App Store
-
 ## How requests are handled
 
 ```
@@ -16,7 +14,7 @@ Request=>|| ==Apache==> | == sites-enabled/appstore ==> | == django.wsgi ==> | =
  1. ```urls.py``` in the top directory of the App Store merely imports additional URLs from each Django app. It dispatches the request to the appropriate function that is designated to handle requests for a given URL. Functions are defined in the ```views.py``` file in each Django app.
  1. The handler function returns with a processed HTML page.
 
-### Adding fields to the Resource Well
+## Adding fields to the Resource Well
 The Resource Well is located in the lower right of each app page and contains a set of icon-link entries. Here is how you would add a new one:
 
 1. Create new field corresponding to the new feature, in the app model and update the database through django-migrations.
