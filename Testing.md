@@ -1,4 +1,4 @@
-# Test Protocol
+## Test Protocol
 
  1. Does the front page load?
  1. Does "All Apps" load?
