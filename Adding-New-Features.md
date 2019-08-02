@@ -1,3 +1,4 @@
+### Adding fields to the Resource Well
 The Resource Well is located in the lower right of each app page and contains a set of icon-link entries. Here is how you would add a new one:
 
 1. Create new field corresponding to the new feature, in the app model and update the database through django-migrations.
