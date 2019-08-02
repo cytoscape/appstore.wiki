@@ -87,3 +87,10 @@ If you want to move the App Store to another machine, here is what to do:
  1. Create an entry in Apache's `sites-enabled` directory for the App Store. Use the old machine's entry if necessary.
 
  1. Restart Apache and run the test protocol that's described below.
+
+## Notes from latest setup of staging instance on AWS:
+ 1. Install pip3: `sudo apt-get install python3-pip`
+ 1. Install apache2 using command: `sudo apt install apache2`
+ 1. Clone the repository into /var/www/CyAppStore/ with: `git clone https://github.com/cytoscape/appstore.git`
+ 1. Update firewall rules for apache2 using command: `sudo ufw allow 'Apache'`
+ 1. Grab latest backups of sql database and media directory. Note: media.tgz will be >10G and should be uncompressed in /var/www/CyAppStore with the command: `tar zxvf media.tgz` 
