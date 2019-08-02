@@ -1,3 +1,37 @@
+## Terminology
+
+ * __Django app__: Django organizes websites into separate modules called apps. Each app has its own directory at the top level typically containing files like ```__init__.py```, ```model.py```, and ```views.py```.
+ * __templates__: HTML files with placeholders, which Django processes by filling in Python code.
+ * __static files__: general website files (images, Java Script, CSS) that are served as is without any processing from Django.
+ * __media files__: general website files referenced by the database; they are served as is without any processing from Django.
+ * __mod_wsgi__: Apache module that interfaces with Python.
+
+## Explanation of important files
+
+### Configuration Files
+
+ * ```settings.py```: Django settings file for configuring things like the database, location of templates, static files, and so on.
+ * ```urls.py```: the general URL layout of the entire site. Each URL entry in this file delegates URL paths to each Django app.
+ * ```django.wsgi```: the configuration file used when the App Store is deployed to an Apache server using mod_wsgi.
+
+### Django Apps
+
+ * ```apps```: navigation of Cytoscape apps and app pages
+ * ```users```: user login/logout
+ * ```search```: free text searching
+ * ```backend```: JSON representation of 3.0 apps; used by the App Manager in Cytoscape 3.0+
+ * ```help```: about, contact us, getting started pages
+ * ```submit_app```: Cytoscape 3.0 app submission pages and jar verification
+ * ```download```: for downloading releases and tracks download stats for apps
+
+### Other Directories
+
+ * ```templates```: Templates used throughout the App Store.
+ * ```static```: Each subdirectory has static files for a Django app. The ```common``` subdirectory has static files that belong to the entire site. When deploying the site to Apache, Apache should directly serve these files instead of through Django.
+ * ```util```: small utility functions used throughout the site's code
+ * ```dbmigration```: scripts that directly update SQL tables after changes had been made to database models; only needed when needing to migrate old versions of SQL database backups
+ * ```conf```: individual configuration files
+
 ## How requests are handled
 
 ```
