@@ -154,3 +154,7 @@ python3 manage.py rebuild_index
  ```
 make nopyc
 ```
+## Debug
+```
+ * Once the website is deployed in production, turn off the debug option in `settings.py` by setting `DEBUG = false` 
+```
