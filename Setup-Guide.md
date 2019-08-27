@@ -19,6 +19,7 @@ The following Python packages are also required. Each can be installed with `pip
  * django-social-auth 0.7.23 (aka social_auth; allows users to log in with their Google accounts)
  * IPython -- optional (can be installed with Debian/Ubuntu's package manager; very useful for debugging)
 
+To get a more detailed description of steps involved in Software Dependencies setup, click [here](https://docs.google.com/document/d/1cePnQPR7ogJ6syoki-ZLZxjeC8ldf6ExzLZ8l4YRcRU/edit).
 
 ## Testing App Store Software Dependencies
 
