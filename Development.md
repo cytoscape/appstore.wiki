@@ -147,7 +147,7 @@ make svnclean
 
  * You can reindex the text search engine with this command:
  ```
-make index
+python3 manage.py reindex
 ```
 
  * If you edit any Python files and need it to be refreshed by Apache, you will need to remove all pyc files:
