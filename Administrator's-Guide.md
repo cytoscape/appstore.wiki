@@ -1,7 +1,7 @@
 # Cytoscape App Store Site Administration
 
 ## Points of Contact
-* Amazon Instance: Willy Markuske wmarkuske[at]ucsd.edu ** Primary admin
+* Amazon Instance: Chris Churas churas.camera[at]gmail.com ** Primary admin
 
 ## Emergency things to try 
 > Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock
