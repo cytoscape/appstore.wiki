@@ -6,7 +6,7 @@
 ## Emergency things to try 
 > Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock
   1. sudo service apache2 restart
-  1. sudo service mysql restart
+  1. (optional) sudo service mysql restart
   1. hold breath while attempting to reloading page...
 
 ## Search is not working...
