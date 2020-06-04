@@ -12,42 +12,47 @@ This document provides instructions on how to setup an environment that can test
 The following commands will setup an environment that can run the tests/code
 coverage of this application as well as startup a development server.
 
-1. Open a terminal and run the following to setup Anaconda/Miniconda:
+### 1. Open a terminal and run the following to setup Anaconda/Miniconda:
 
-   ```Bash
-   conda create -y -n appstore python=3.7
-   conda activate appstore
-   ```
-1. Run the following in the same terminal:
+```Bash
+conda create -y -n appstore python=3.7
+conda activate appstore
+```
+### 2. Run the following in the same terminal:
  
-   ```Bash
-   # In lieu of git one can just download repo and unzip it
-   git clone https://github.com/cytoscape/appstore.git
-   cd appstore
+```Bash
+# In lieu of git one can just download repo and unzip it
+git clone https://github.com/cytoscape/appstore.git
+cd appstore
+
+# currently these instructions only work from chrisdev branch
+git checkout chrisdev
+
+pip install -r requirements.txt
+
+# installs code coverage tool which can be invoked with 'make coverage' 
+pip install -y coverage
+```
    
-   # currently these instructions only work from chrisdev branch
-   git checkout chrisdev
+**NOTE:** Currently these instructions only work on code from the `chrisdev` branch of this repo hence the `git checkout chrisdev` command above
 
-   pip install -r requirements.txt
-   ```
-   **NOTE:** Currently these instructions only work on code from the `chrisdev` branch of this repo hence the `git checkout chrisdev` command above
+### 3. To run unit tests invoke the following:
 
+```Bash
+# To run tests
+make test
+```
+
+### 4. To start a development webserver run the following:
+
+```Bash
+# To start a development webserver 
+make runserver
+```
    
-1. To run unit tests invoke the following:
-
-   ```Bash
-   # To run tests
-   make test
-   ```
-
-1. To start a development webserver run the following:
-
-   ```Bash
-   # To start a development webserver 
-   make runserver
-   ```
-   
-   On a webbrowser visit http://localhost:8000
+On a webbrowser visit http://localhost:8000
 
 
-For all other options run `make` with no arguments
+### Where to go from here
+
+Run `make` with no arguments to see other commands
