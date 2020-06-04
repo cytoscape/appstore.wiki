@@ -55,4 +55,10 @@ On a webbrowser visit http://localhost:8000
 
 ### Where to go from here
 
-Run `make` with no arguments to see other commands
+Run `make` with no arguments to see other commands.
+
+To make an admin user invoke the following:
+
+`python manage.py createsuperuser`
+
+Then rerun `make runserver`
