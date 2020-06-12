@@ -88,20 +88,20 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
 
  1. Create database user
 
-   ```Bash
-   # log into mysql with superuser account
-   # as root
-   mysql -u root
+    ```Bash
+    # log into mysql with superuser account
+    # as root
+    mysql -u root
    
-   # run these commands replacing @@PASSWORD@@ with a password that needs to be remembered
-   CREATE USER 'appstoreuser'@'localhost' IDENTIFIED BY '@@PASSWORD@@';
-   CREATE USER 'appstoreuser'@'127.0.0.1' IDENTIFIED BY '@@PASSWORD@@';
-   GRANT ALL PRIVILEGES ON AppStore.* to 'appstoreuser'@'localhost';
-   GRANT ALL PRIVILEGES ON AppStore.* to 'appstoreuser'@'127.0.0.1';
-   GRANT ALL PRIVILEGES ON test_AppStore.* to 'appstoreuser'@'localhost';
-   GRANT ALL PRIVILEGES ON test_AppStore.* to 'appstoreuser'@'127.0.0.1';
-   FLUSH PRIVILEGES;
-   ```
+    # run these commands replacing @@PASSWORD@@ with a password that needs to be remembered
+    CREATE USER 'appstoreuser'@'localhost' IDENTIFIED BY '@@PASSWORD@@';
+    CREATE USER 'appstoreuser'@'127.0.0.1' IDENTIFIED BY '@@PASSWORD@@';
+    GRANT ALL PRIVILEGES ON AppStore.* to 'appstoreuser'@'localhost';
+    GRANT ALL PRIVILEGES ON AppStore.* to 'appstoreuser'@'127.0.0.1';
+    GRANT ALL PRIVILEGES ON test_AppStore.* to 'appstoreuser'@'localhost';
+    GRANT ALL PRIVILEGES ON test_AppStore.* to 'appstoreuser'@'127.0.0.1';
+    FLUSH PRIVILEGES;
+    ```
 
  1. Check out the App Store GitHub repository to the new machine under `/var/www` directory: [[http://github.com/cytoscape/appstore]]
    
