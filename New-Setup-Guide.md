@@ -14,10 +14,6 @@ The App Store requires the following software packages:
 
 **NOTE:** For exact requirements see `requirements.txt` file in this repo. Once python 3.7 is setup `pip install -r requirements.txt` will install all required packages
 
-## Haystack
-
-[Click here for more information](Haystack)
-
 ## Migration
 
 If you want to move the App Store to another machine running [Ubuntu](https://ubuntu.com/), here is what to do:
