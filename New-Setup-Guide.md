@@ -125,17 +125,18 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
    pip install -r requirements.txt
    ```
 
- 1. Make copy of `settings/vagrant.py` and adjust:
+ 1. Update `settings/production.py`:
 
-   * Set `DEBUG` to `False`
-   * Add OAUTH keys
-   * Set `LOGIN_REDIRECT_URL` to site name ie `//apps.cytoscape.org`
+   * Update values in `ADMINS`
+   * Update `EMAIL_HOST, EMAIL_HOST_USER, EMAIL_ADDR, and EMAIL_HOST_PASSWORD`
+   * Check `FULL_URL` is correct
+   * Update `SOCIAL_AUTH_GOOGLE_OAUTH2_KEY, SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET, & GOOGLE_API_KEY`
    * Comment out `EMAIL_BACKEND` line since we want to use regular SMTP
    * Set EMAIL CONFIGURATION
-   * Generate new `SECRET_KEY` and keep it secret
-   * Update database username and `@@PASSWORD@@` to match values set above
-   * Set logging level to `WARN` or `INFO` otherwise lots of logs will be generated
-
+   * Generate new `SECRET_KEY` and keep it secret. [Click here for more information](https://docs.djangoproject.com/en/3.0/ref/settings/#std:setting-SECRET_KEY)
+   * Update database `@@PASSWORD@@` to match value set above
+   
+ 1. 
 
  1. In the `conf` directory, make a copy of each `-template.py` file, removing the `-template.py` portion of the file name (e.g. `cp apikeys-template.py apikeys.py`). Open each template file and fill in the fields. Use the old machine's configuration if necessary. Do the same for `maven-app-repo-settings-template.xml` in the parent directory.
 
