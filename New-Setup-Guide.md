@@ -120,10 +120,10 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
 
  1. Install needed Python modules:
 
-   ```Bash
-   # as root and in /var/www/appstore directory with /opt/miniconda/bin in PATH
-   pip install -r requirements.txt
-   ```
+    ```Bash
+    # as root and in /var/www/appstore directory with /opt/miniconda/bin in PATH
+    pip install -r requirements.txt
+    ```
 
  1. Update `settings/production.py`:
 
