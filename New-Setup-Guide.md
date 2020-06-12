@@ -10,6 +10,7 @@ The App Store requires the following software packages:
  * social-auth-app-django 3.1.0
  * Pillow
  * gevent
+ * Database Server and appropriate client (AppStore uses Mysql)
 
 **NOTE:** For exact requirements see `requirements.txt` file in this repo. Once python 3.7 is setup `pip install -r requirements.txt` will install all required packages
 
@@ -19,18 +20,92 @@ The App Store requires the following software packages:
 
 ## Migration
 
-If you want to move the App Store to another machine, here is what to do:
+If you want to move the App Store to another machine running [Ubuntu](https://ubuntu.com/), here is what to do:
 
- 1. Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) to `/opt/miniconda3` and set PATH so that python calls use that library
+ 1. Install the following packages:
 
- 1. Install mysqlclient via `conda install -y mysqlclient
+    ```Bash
+    apt-get -y install apache2 apache2-dev apache2-utils ssl-cert wget
+    apt-get -y install libapache2-mod-wsgi-py3 gcc g++
+    apt-get -y install mysql-server
+    apt-get -y install geoip-database # this may not be needed anymore
+    ```
+
+ 1. Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) (or Anaconda) to `/opt/miniconda3` and set PATH so that python calls use that Python.
+
+    ```Bash
+    # as root
+    pushd /tmp
+    wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+    chmod a+x Miniconda3-latest-Linux-x86_64.sh
+    /bin/rm Miniconda3-latest-Linux-x86_64.sh
+    popd
+
+    # Set paths 
+    export PATH=/opt/miniconda3/bin:$PATH
+    echo "export PATH=/opt/miniconda3/bin:$PATH" >> /root/.bash_profile
+    echo "export PATH=/opt/miniconda3/bin:$PATH" >> /root/.bashrc
+    ```
+
+ 1. Install [mysqlclient](https://pypi.org/project/mysqlclient/) which is most easily done with `conda`:
+
+    ```Bash
+    conda install -y mysqlclient
+    ```
+
+ 1. Install mod_wsgi:
+
+    ```Bash
+    pip install mod_wsgi
+    ```
+
+ 1. Configure mod_wsgi. These commands are derived from instructions found [here](https://ostrokach.gitlab.io/post/apache-django-anaconda/):
+
+   ```Bash
+   # as root
+   # update wsgi.conf configuration
+   WSGI_CONF="/etc/apache2/mods-available/wsgi.conf"
+   SITE_PKG=`find /opt/miniconda3 -regex "/opt/miniconda3/lib/python.*/site-packages$" -type d 2> /dev/null`
+   echo "<IfModule mod_wsgi.c>" > $WSGI_CONF
+   echo "   WSGIPythonHome /opt/miniconda3" >> $WSGI_CONF
+   echo "   WSGIPythonPath $SITE_PKG" >> $WSGI_CONF
+   echo "</IfModule>" >> $WSGI_CONF
+   
+   # update wsgi.load file
+   mod_wsgi-express install-module | egrep "^LoadModule" > /etc/apache2/mods-available/wsgi.load
+
+   # enable wsgi
+   a2enmod wsgi
+
+   # updates shared library cache (might not be needed anymore)
+   ldconfig
+   ```
+
+ 1. Create database
+
+   ```Bash
+   # as root
+   mysqladmin create AppStore
+   ```
+
+ 1. Create database user
+
 
  1. Check out the App Store GitHub repository to the new machine under `/var/www` directory: [[http://github.com/cytoscape/appstore]]
    
     ```Bash
-    cd /var/www
+    # as root
+    pushd /var/www
     git clone http://github.com/cytoscape/appstore
     ```
+1. Install needed Python modules:
+
+   ```Bash
+   # as root and in /var/www/appstore directory with /opt/miniconda/bin in PATH
+   pip install -r requirements.txt
+   ```
+
+
 
  1. In the `conf` directory, make a copy of each `-template.py` file, removing the `-template.py` portion of the file name (e.g. `cp apikeys-template.py apikeys.py`). Open each template file and fill in the fields. Use the old machine's configuration if necessary. Do the same for `maven-app-repo-settings-template.xml` in the parent directory.
 
