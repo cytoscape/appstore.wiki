@@ -18,7 +18,7 @@ The App Store requires the following software packages:
 
 If you want to move the App Store to another machine running [Ubuntu](https://ubuntu.com/), here is what to do:
 
-**NOTE:** These steps are derived from the `bootstrap.sh` script used to spin up [Vagrant]() Virtual Machine with AppStore installed.
+**NOTE:** These steps are derived from the `bootstrap.sh` script used to spin up [Vagrant](Vagrant-developer-environment) Virtual Machine with AppStore installed.
 
  1. Install the following packages:
 
