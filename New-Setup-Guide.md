@@ -57,25 +57,25 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
 
  1. Configure mod_wsgi. These commands are derived from instructions found [here](https://ostrokach.gitlab.io/post/apache-django-anaconda/):
 
-   ```Bash
-   # as root
-   # update wsgi.conf configuration
-   WSGI_CONF="/etc/apache2/mods-available/wsgi.conf"
-   SITE_PKG=`find /opt/miniconda3 -regex "/opt/miniconda3/lib/python.*/site-packages$" -type d 2> /dev/null`
-   echo "<IfModule mod_wsgi.c>" > $WSGI_CONF
-   echo "   WSGIPythonHome /opt/miniconda3" >> $WSGI_CONF
-   echo "   WSGIPythonPath $SITE_PKG" >> $WSGI_CONF
-   echo "</IfModule>" >> $WSGI_CONF
-   
-   # update wsgi.load file
-   mod_wsgi-express install-module | egrep "^LoadModule" > /etc/apache2/mods-available/wsgi.load
-
-   # enable wsgi
-   a2enmod wsgi
-
-   # updates shared library cache (might not be needed anymore)
-   ldconfig
-   ```
+    ```Bash
+    # as root
+    # update wsgi.conf configuration
+    WSGI_CONF="/etc/apache2/mods-available/wsgi.conf"
+    SITE_PKG=`find /opt/miniconda3 -regex "/opt/miniconda3/lib/python.*/site-packages$" -type d 2> /dev/null`
+    echo "<IfModule mod_wsgi.c>" > $WSGI_CONF
+    echo "   WSGIPythonHome /opt/miniconda3" >> $WSGI_CONF
+    echo "   WSGIPythonPath $SITE_PKG" >> $WSGI_CONF
+    echo "</IfModule>" >> $WSGI_CONF
+    
+    # update wsgi.load file
+    mod_wsgi-express install-module | egrep "^LoadModule" > /etc/apache2/mods-available/wsgi.load 
+    
+    # enable wsgi
+    a2enmod wsgi
+    
+    # updates shared library cache (might not be needed anymore)
+    ldconfig
+    ```
 
  1. Create database
 
