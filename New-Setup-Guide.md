@@ -24,7 +24,7 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
 
     ```Bash
     apt-get -y install apache2 apache2-dev apache2-utils ssl-cert wget
-    apt-get -y install libapache2-mod-wsgi-py3 gcc g++
+    apt-get -y install libapache2-mod-wsgi-py3 gcc g++ git
     apt-get -y install mysql-server
     apt-get -y install geoip-database # this may not be needed anymore
     ```
@@ -81,13 +81,27 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
 
  1. Create database
 
-   ```Bash
-   # as root
-   mysqladmin create AppStore
-   ```
+    ```Bash
+    # as root
+    mysqladmin create AppStore
+    ```
 
  1. Create database user
 
+   ```Bash
+   # log into mysql with superuser account
+   # as root
+   mysql -u root
+   
+   # run these commands replacing @@PASSWORD@@ with a password that needs to be remembered
+   CREATE USER 'appstoreuser'@'localhost' IDENTIFIED BY '@@PASSWORD@@';
+   CREATE USER 'appstoreuser'@'127.0.0.1' IDENTIFIED BY '@@PASSWORD@@';
+   GRANT ALL PRIVILEGES ON AppStore.* to 'appstoreuser'@'localhost';
+   GRANT ALL PRIVILEGES ON AppStore.* to 'appstoreuser'@'127.0.0.1';
+   GRANT ALL PRIVILEGES ON test_AppStore.* to 'appstoreuser'@'localhost';
+   GRANT ALL PRIVILEGES ON test_AppStore.* to 'appstoreuser'@'127.0.0.1';
+   FLUSH PRIVILEGES;
+   ```
 
  1. Check out the App Store GitHub repository to the new machine under `/var/www` directory: [[http://github.com/cytoscape/appstore]]
    
@@ -95,7 +109,15 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
     # as root
     pushd /var/www
     git clone http://github.com/cytoscape/appstore
+    cd appstore
+    # make some needed directories
+    mkdir logs
+    mkdir /var/www/html/media
+    mkdir /var/www/html/misc
+    cp favicon.ico /var/www/html/misc/.
+    cp google_oauth2_logo.png /var/www/html/misc/.
     ```
+
 1. Install needed Python modules:
 
    ```Bash
