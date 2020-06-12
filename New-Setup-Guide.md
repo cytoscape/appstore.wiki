@@ -93,7 +93,7 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
     # as root
     mysql -u root
    
-    # run these commands replacing @@PASSWORD@@ with a password that needs to be remembered
+    # run these commands replacing @@PASSWORD@@ with a password that needs to be set in settings file later
     CREATE USER 'appstoreuser'@'localhost' IDENTIFIED BY '@@PASSWORD@@';
     CREATE USER 'appstoreuser'@'127.0.0.1' IDENTIFIED BY '@@PASSWORD@@';
     GRANT ALL PRIVILEGES ON AppStore.* to 'appstoreuser'@'localhost';
@@ -118,13 +118,23 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
     cp google_oauth2_logo.png /var/www/html/misc/.
     ```
 
-1. Install needed Python modules:
+ 1. Install needed Python modules:
 
    ```Bash
    # as root and in /var/www/appstore directory with /opt/miniconda/bin in PATH
    pip install -r requirements.txt
    ```
 
+ 1. Make copy of `settings/vagrant.py` and adjust:
+
+   * Set `DEBUG` to `False`
+   * Add OAUTH keys
+   * Set `LOGIN_REDIRECT_URL` to site name ie `//apps.cytoscape.org`
+   * Comment out `EMAIL_BACKEND` line since we want to use regular SMTP
+   * Set EMAIL CONFIGURATION
+   * Generate new `SECRET_KEY` and keep it secret
+   * Update database username and `@@PASSWORD@@` to match values set above
+   * Set logging level to `WARN` or `INFO` otherwise lots of logs will be generated
 
 
  1. In the `conf` directory, make a copy of each `-template.py` file, removing the `-template.py` portion of the file name (e.g. `cp apikeys-template.py apikeys.py`). Open each template file and fill in the fields. Use the old machine's configuration if necessary. Do the same for `maven-app-repo-settings-template.xml` in the parent directory.
