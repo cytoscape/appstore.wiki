@@ -9,10 +9,13 @@
 * A `PATH` parameter also needs to be specified in the same script to direct where the index file created by [Haystack](https://django-haystack.readthedocs.io/) will be stored for later access while search.
 
 * A url for search via [Haystack](https://django-haystack.readthedocs.io/) has been added to `urls.py` in this repo:
-  ```(r'^search/', include('haystack.urls')),```
+
+    `url(r'^search', include('haystack.urls')),`
 
 * The command `python manage.py rebuild_index` from the base of the project creates the index in folder `whoosh_index` in the base directory.
 
-* Indexes are saved in the search database in as per the template created in `templates/search/apps/app_text.txt`.
+* Indexes are saved in the search database in as per the template created in `templates/search/indexes/apps/app_text.txt` and in `templates/search/indexes/apps/author_text.txt`
 
-* Click [here](http://django-haystack.readthedocs.io/en/v2.8.1/tutorial.html#configuration) for the official documentation.
+**NOTE:** Changes to database are **NOT** reflected until a call to `python manage.py rebuild_index` The current Appstore addresses this by running a daily cronjob to update the index. 
+
+Click [here](http://django-haystack.readthedocs.io/en/v2.8.1/tutorial.html#configuration) for the official documentation.
