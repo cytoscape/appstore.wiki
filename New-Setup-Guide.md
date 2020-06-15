@@ -164,9 +164,15 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
     mysql -u USER_NAME DB_NAME < CyAppStoreDbDump.sql
     ```
 
- 1. Create an entry in Apache's `sites-enabled` directory for the App Store. Use the old machine's entry if necessary.
+ 1. Setup [Lets Encrypt](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-18-04)
+
+ 1. Using `bootstrap.sh` as a guide copy over `appstore.http.conf` and `appstore.include.conf`
 
  1. Restart Apache and run the test protocol that's described below.
+
+    ```Bash
+    systemctl restart apache2
+    ```
 
 ## Notes from latest setup of staging instance on AWS:
 
