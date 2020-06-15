@@ -9,6 +9,6 @@ The index is updated daily via /etc/cron.daily/cyappstore-reindex, which runs `m
 - Ensure that the search fields are well defined in the above file.
 - In Templates folder inside `search/app_name/` make sure a template is defined for saving the search database indices.
 - Ensure that `search_indexes.py` file has at least one `text` field.
-- Rebuild index with `python3 manage.py rebuild_index`
+- Rebuild index with `/opt/miniconda3/bin/python manage.py rebuild_index`
 
-For more troubleshooting click [here](https://django-haystack.readthedocs.io/en/v2.4.1/toc.html)
+For more troubleshooting click [here](https://django-haystack.readthedocs.io/en/v2.8.1/toc.html)
