@@ -3,7 +3,7 @@
 The App Store requires the following software packages:
 
  * Python 3.7
- * Django 2.2.12
+ * Django 2.2.13
  * Whoosh 2.7.4
  * python-geoip (not sure if these is needed anymore)
  * django-social-auth 0.7.28
@@ -29,7 +29,7 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
     apt-get -y install geoip-database # this may not be needed anymore
     ```
 
- 1. Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) (or Anaconda) to `/opt/miniconda3` and set PATH so that python calls use that Python.
+ 1. Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) (Anaconda could also be used with adjustments to paths below) to `/opt/miniconda3` and set PATH so that python calls use that Python.
 
     ```Bash
     # as root
@@ -125,7 +125,7 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
     pip install -r requirements.txt
     ```
 
- 1. Update `settings/production.py`:
+ 1. Create `settings/production.py` from `settings/vagrant.py` and update the following:
 
    * Update values in `ADMINS`
    * Update `EMAIL_HOST, EMAIL_HOST_USER, EMAIL_ADDR, and EMAIL_HOST_PASSWORD`
@@ -138,9 +138,6 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
    
  1. 
 
- 1. In the `conf` directory, make a copy of each `-template.py` file, removing the `-template.py` portion of the file name (e.g. `cp apikeys-template.py apikeys.py`). Open each template file and fill in the fields. Use the old machine's configuration if necessary. Do the same for `maven-app-repo-settings-template.xml` in the parent directory.
-
- 1. In the `downloads/geolite` directory, type `make`. This will download the needed !GeoLite data files. (!GeoLite maps IP addresses to geographical locations.)
 
  1. Create the following daily cron jobs on the new machine:
 
@@ -169,8 +166,8 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
  1. Restart Apache and run the test protocol that's described below.
 
 ## Notes from latest setup of staging instance on AWS:
+
  1. Install pip3: `sudo apt-get install python3-pip`
  1. Install apache2 using command: `sudo apt install apache2`
- 1. Clone the repository into /var/www/CyAppStore/ with: `git clone https://github.com/cytoscape/appstore.git`
  1. Update firewall rules for apache2 using command: `sudo ufw allow 'Apache'`
- 1. Grab latest backups of sql database and media directory. Note: media.tgz will be >10G and should be uncompressed in /var/www/CyAppStore with the command: `tar zxvf media.tgz` 
+ 1. Grab latest backups of sql database and media directory. Note: media.tgz will be >10G and should be uncompressed in `/var/www/html/media` with the command: `tar zxvf media.tgz` 
