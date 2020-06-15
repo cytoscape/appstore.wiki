@@ -1,7 +1,7 @@
 ## How it works
 The Cytoscape App Store uses [Haystack](https://django-haystack.readthedocs.io/en/master/) to provide indexed search functionality.
 
-The index is updated daily via /etc/cron.daily/cyappstore-reindex, which runs `manage.py update_index`
+The index is updated daily via `/etc/cron.daily/cyappstore-reindex`, which runs `manage.py update_index`
 
 ## What can go wrong
 
