@@ -139,7 +139,13 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
  1. Create the following daily cron jobs on the new machine:
 
     * Database backups described above in the subsection __Backup System__.
-    * Free text search reindexing: the crob job should run `make index` in the App Store directory.
+    * As root run:
+  
+      ```Bash
+      cd /var/www/appstore
+      /opt/miniconda/bin/python manage.py rebuild_index`
+      chown -R www-data.www-data /var/www/appstore/whoosh_index
+      ```
 
  1. Take a snapshot of the database using `mysqldump` then load it to the new machine's database:
     
