@@ -127,15 +127,15 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
 
  1. Create `settings/production.py` from `settings/vagrant.py` and update the following:
 
-   * Update values in `ADMINS`
-   * Update `EMAIL_HOST, EMAIL_HOST_USER, EMAIL_ADDR, and EMAIL_HOST_PASSWORD`
-   * Check `FULL_URL` is correct
-   * Update `SOCIAL_AUTH_GOOGLE_OAUTH2_KEY, SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET, & GOOGLE_API_KEY`
-   * Comment out `EMAIL_BACKEND` line since we want to use regular SMTP
-   * Set EMAIL CONFIGURATION
-   * Generate new `SECRET_KEY` and keep it secret. [Click here for more information](https://docs.djangoproject.com/en/3.0/ref/settings/#std:setting-SECRET_KEY)
-   * Update database `@@PASSWORD@@` to match value set above
-   
+    * Update values in `ADMINS`
+    * Update `EMAIL_HOST, EMAIL_HOST_USER, EMAIL_ADDR, and EMAIL_HOST_PASSWORD`
+    * Check `FULL_URL` is correct
+    * Update `SOCIAL_AUTH_GOOGLE_OAUTH2_KEY, SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET, & GOOGLE_API_KEY`
+    * Comment out `EMAIL_BACKEND` line since we want to use regular SMTP
+    * Set EMAIL CONFIGURATION
+    * Generate new `SECRET_KEY` and keep it secret. [Click here for more information](https://docs.djangoproject.com/en/3.0/ref/settings/#std:setting-SECRET_KEY)
+    * Update database `@@PASSWORD@@` to match value set above
+
  1. Create the following daily cron jobs on the new machine:
 
     * Database backups described above in the subsection __Backup System__.
