@@ -136,9 +136,6 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
    * Generate new `SECRET_KEY` and keep it secret. [Click here for more information](https://docs.djangoproject.com/en/3.0/ref/settings/#std:setting-SECRET_KEY)
    * Update database `@@PASSWORD@@` to match value set above
    
- 1. 
-
-
  1. Create the following daily cron jobs on the new machine:
 
     * Database backups described above in the subsection __Backup System__.
