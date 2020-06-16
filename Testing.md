@@ -1,5 +1,7 @@
 ## Test Protocol
 
+ 1. Does running unit tests `cd /var/www/appstore ; /opt/miniconda/bin/python manage.py test` work?
+
  1. Does the front page load?
  1. Does "All Apps" load?
      1. Does sorting work as expected?
