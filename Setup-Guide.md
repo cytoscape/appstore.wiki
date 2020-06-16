@@ -146,6 +146,12 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
       /opt/miniconda/bin/python manage.py rebuild_index`
       chown -R www-data.www-data /var/www/appstore/whoosh_index
       ```
+ 1. Populate `/var/www/html/static` data
+
+    ```Bash
+    cd /var/www/appstore
+    /opt/miniconda3/bin/python manage.py collectstatic
+    ```
 
  1. Take a snapshot of the database using `mysqldump` then load it to the new machine's database:
     
