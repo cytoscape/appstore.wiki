@@ -18,7 +18,7 @@
 ### Django Apps
 
  * `apps`: navigation of Cytoscape apps and app pages
- * ```users`: user login/logout
+ * `users`: user login/logout
  * `search`: free text searching
  * `backend`: JSON representation of 3.0 apps; used by the App Manager in Cytoscape 3.0+
  * `help`: about, contact us, getting started pages
