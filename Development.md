@@ -5,6 +5,9 @@
 
 [Click here to setup a Virtual Machine running the AppStore](Vagrant-developer-environment)
 
+**NOTE:** The instructions below assume: `/opt/miniconda/bin/python` is the Python being used
+
+
 ## Terminology
 
  * __Django app__: Django organizes websites into separate modules called apps. Each app has its own directory at the top level typically containing files like `__init__.py`, `model.py`, and `views.py`.
