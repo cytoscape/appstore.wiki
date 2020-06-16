@@ -10,9 +10,9 @@
 
 ### Configuration Files
 
- * ```settings.py```: Django settings file for configuring things like the database, location of templates, static files, and so on.
+ * ```settings/production.py```: Django settings file for configuring things like the database, location of templates, static files, and so on.
  * ```urls.py```: the general URL layout of the entire site. Each URL entry in this file delegates URL paths to each Django app.
- * ```django.wsgi```: the configuration file used when the App Store is deployed to an Apache server using mod_wsgi.
+ * ```wsgi.py```: the configuration file used when the App Store is deployed to an Apache server using mod_wsgi.
 
 ### Django Apps
 
@@ -27,23 +27,23 @@
 ### Other Directories
 
  * ```templates```: Templates used throughout the App Store.
- * ```static```: Each subdirectory has static files for a Django app. The ```common``` subdirectory has static files that belong to the entire site. When deploying the site to Apache, Apache should directly serve these files instead of through Django.
+ * ```static```: Each subdirectory has static files for a Django app. The ```common``` subdirectory has static files that belong to the entire site. These files can be deployed to an Apache visible `static` directory by calling `/opt/miniconda3/bin/python manage.py collectstatic`
  * ```util```: small utility functions used throughout the site's code
  * ```dbmigration```: scripts that directly update SQL tables after changes had been made to database models; only needed when needing to migrate old versions of SQL database backups
- * ```conf```: individual configuration files
+ 
 
 ## How requests are handled
 
 ```
          ||             |                               |                    |                    |            ||
-Request=>|| ==Apache==> | == sites-enabled/appstore ==> | == django.wsgi ==> | == settings.py ==> | == urls.py ||
+Request=>|| ==Apache==> | == sites-enabled/appstore ==> | == wsgi.py ==> | == settings/production.py ==> | == urls.py ||
          ||             |                               |                    |                    |            ||
 ```
 
  1. An HTTP request is made to the Apache server.
- 1. Apache looks in ```/etc/apache2/sites-enabled``` to see how to handle the request. The ```appstore``` configuration file is set to handle requests made to ```http://apps.cytoscape.org```.
- 1. ```appstore``` tells Apache to use mod_wsgi. mod_wsgi runs a Python interpreter within Apache. ```appstore``` tells mod_wsgi to start Python with ```/var/www/CyAppStore/django.wsgi```.
- 1. ```django.wsgi``` starts the Django library. It also tells Django the location of ```settings.py```, which Django needs to start the site.
+ 1. Apache looks in `/etc/apache2/sites-enabled` to see how to handle the request. The `appstore` configuration file is set to handle requests made to `http://apps.cytoscape.org`.
+ 1. `appstore` tells Apache to use mod_wsgi. mod_wsgi runs a Python interpreter within Apache. `appstore` tells mod_wsgi to start Python with `/var/www/appstore/wsgi.py`.
+ 1. ```wsgi.py``` starts the Django library. It also tells Django the location of `settings/production.py`, which Django needs to start the site.
  1. ```settings.py``` contains the location of ```urls.py``` (defined in the ```ROOT_URLCONF``` variable), which is a list of URLs (in the form of regular expressions) and the Python functions that handle them.
  1. ```urls.py``` in the top directory of the App Store merely imports additional URLs from each Django app. It dispatches the request to the appropriate function that is designated to handle requests for a given URL. Functions are defined in the ```views.py``` file in each Django app.
  1. The handler function returns with a processed HTML page.
