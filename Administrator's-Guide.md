@@ -12,12 +12,12 @@
 ## Search is not working...
 Try rebuilding the index by running the following command in the top-level dir:
 ```
-python3 manage.py rebuild_index
+/opt/miniconda3/bin/python manage.py rebuild_index
 ```
 
 ## App submissions
 
-When a jar is submitted to the App Store, the site sends an automated email to the administrator's email address (defined in ```conf.emails.CONTACT_EMAIL```). Even if the app is not approved in the final step by the author, the administrator receives an email. This is done so that the administrator can monitor all submissions.
+When a jar is submitted to the App Store, the site sends an automated email to the administrator's email address (defined in ```settings.production.CONTACT_EMAIL```). Even if the app is not approved in the final step by the author, the administrator receives an email. This is done so that the administrator can monitor all submissions.
 
 If an app page already exists for the jar submission, the new release becomes immediately available. The administrator will receive an automated email about the submission.
 
