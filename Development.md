@@ -1,10 +1,9 @@
 # Development environment
 
-Easiest way to develop/improve the AppStore is to [follow these instructions](Miniconda-developer-environment)
+[Click here to setup an AppStore development environment ](Miniconda-developer-environment)
 
-or
 
-[Click here](Vagrant-developer-environment) for instructions on how to setup a Virtual Machine running the AppStore
+[Click here to setup a Virtual Machine running the AppStore](Vagrant-developer-environment)
 
 ## Terminology
 
