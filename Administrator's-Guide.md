@@ -19,10 +19,13 @@
 Try rebuilding the index by running the following command in the top-level dir:
 
 ```
+# as superuser
 /opt/miniconda3/bin/python manage.py rebuild_index
 ```
 
 Also verify user `www-data` has read & write access to `/var/www/appstore/whoosh_index`
+
+**NOTE:** The AppStore uses the python located at: `/opt/miniconda/bin/python`
 
 ## App submissions
 
