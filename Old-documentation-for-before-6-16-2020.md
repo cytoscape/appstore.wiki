@@ -165,6 +165,9 @@ make nopyc
 
 # Setup Guide (Pre 6-16-2020)
 
+This section contains the old **Setup Guide** wiki page
+
+
 ## Software Dependencies
 
 The App Store requires the following software packages. If you're on a Mac, this can be installed with [Homebrew](http://mxcl.github.io/homebrew/). If you're on Linux, use your distribution's package manager.
