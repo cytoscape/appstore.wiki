@@ -14,7 +14,6 @@ for testing.
 ```Bash
 # In lieu of git one can just download repo and unzip it
 git clone https://github.com/cytoscape/appstore.git
-git checkout chrisdev
 cd appstore
 ```
 
