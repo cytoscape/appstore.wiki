@@ -6,7 +6,7 @@
 
 ## Points of Contact
 
-* Chris Churas churas.camera[at]gmail.com ** Primary admin
+* Chris Churas churas.camera[at]gmail.com  *Primary admin
 
 ## Emergency things to try 
 > Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock
