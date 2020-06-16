@@ -10,10 +10,14 @@
   1. hold breath while attempting to reloading page...
 
 ## Search is not working...
+
 Try rebuilding the index by running the following command in the top-level dir:
+
 ```
 /opt/miniconda3/bin/python manage.py rebuild_index
 ```
+
+Also verify user `www-data` has read & write access to `/var/www/appstore/whoosh_index`
 
 ## App submissions
 
