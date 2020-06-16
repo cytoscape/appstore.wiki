@@ -173,10 +173,3 @@ If you want to move the App Store to another machine running [Ubuntu](https://ub
     ```Bash
     systemctl restart apache2
     ```
-
-## Notes from latest setup of staging instance on AWS:
-
- 1. Install pip3: `sudo apt-get install python3-pip`
- 1. Install apache2 using command: `sudo apt install apache2`
- 1. Update firewall rules for apache2 using command: `sudo ufw allow 'Apache'`
- 1. Grab latest backups of sql database and media directory. Note: media.tgz will be >10G and should be uncompressed in `/var/www/html/media` with the command: `tar zxvf media.tgz` 
