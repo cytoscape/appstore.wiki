@@ -2,7 +2,7 @@
 
 ## Developers
 
-[Click here for information on AppStore code base and creation of a development environment](Development)
+[Click here for information](Development)
 
 ## Points of Contact
 
