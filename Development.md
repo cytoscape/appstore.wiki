@@ -64,99 +64,103 @@ The Resource Well is located in the lower right of each app page and contains a 
 
 1. __/etc/apache2/sites-enabled/appstore__
 
-  This file tells Apache and mod_wsgi where to find the site. The most important line is this:
+   This file tells Apache and mod_wsgi where to find the site. The most important line is this:
   
-    ```
-WSGIScriptAlias / /var/www/CyAppStore/django.wsgi
-```
+   ```Bash
+   WSGIScriptAlias / /var/www/appstore/wsgi.py
+   ```
 
-    This tells Apache and mod_wsgi where to locate the site code. Make sure the path to ```django.wsgi``` is correct.
+   This tells Apache and mod_wsgi where to locate the site code. Make sure the path to `wsgi.py` is correct.
 
-1. __/var/www/CyAppStore/django.wsgi__
+1. __/var/www/appstore/wsgi.py__
 
-    This file invokes Django's WSGI handler. It needs to correctly reference ```settings.py``` to start the site. Make sure these two lines are correct:
+   This file invokes Django's WSGI handler. It needs to correctly reference `settings/production.py` to start the site. Make sure these two lines are correct:
   
-    ```
-SITE_PARENT_DIR = '/var/www'
-SITE_DIR = filejoin(SITE_PARENT_DIR, 'CyAppStore')
-```
+   ```Bash
+   SITE_PARENT_DIR = '/var/www'
+   SITE_DIR = filejoin(SITE_PARENT_DIR, 'appstore')
+   ```
 
-    To check if these variables are being defined correctly, you can launch a separate Python interpreter and enter these lines:
+   To check if these variables are being defined correctly, you can launch a separate Python interpreter and enter these lines:
 
-    ```
-from os.path import join as filejoin
-SITE_PARENT_DIR = '/var/www'
-SITE_DIR = filejoin(SITE_PARENT_DIR, 'CyAppStore')
-```
+   ```Bash
+   from os.path import join as filejoin
+   SITE_PARENT_DIR = '/var/www'
+   SITE_DIR = filejoin(SITE_PARENT_DIR, 'appstore')
+   ```
 
-    Then check if the variables ```SITE_PARENT_DIR``` and ```SITE_DIR``` are correct.
+   Then check if the variables ```SITE_PARENT_DIR``` and ```SITE_DIR``` are correct.
 
-1. __/var/www/CyAppStore/settings.py__
+1. __/var/www/appstore/settings/production.py__
 
-    This file is pretty complicated. But if you've checked everything at this point, here's some ways to pinpoint problems in ```settings.py```.
-    a. If you're getting an HTTP 500 error, you can get the stack trace by turning on debug mode then reloading the page. Note that debug mode exposes sensitive information about the site to the public. Make sure to keep debug mode off as much as possible. Change to following line to ```True```:
-
-    ```
-DEBUG = False
-```
-
-    a. You can poke at the code by running a Python shell. Enter this command at the shell prompt in the same directory as ```settings.py```:
-
-    ```
-python manage.py shell
-```
-
-    You can check to see if the site's code is working correctly without having debug mode on. For example, to see if the list of all apps is working,  enter this into the Python interpreter:
-
-    ```
-from apps.models import App
-App.objects.all()
-```
-
-   a. The SQL database settings are specified by the ```DATABASES``` variable:
+   This file is pretty complicated. But if you've checked everything at this point, here's some ways to pinpoint problems in `settings/production.py`.
    
-    ```
-DATABASES = {
-        'default': deploy_database
-}
-```
+      * If you're getting an HTTP 500 error, you can get the stack trace by turning on debug mode then reloading the page. **Note:** Debug mode exposes sensitive information about the site to the public. Make sure to keep debug mode off as much as possible. Change to following line to `True`:
 
-   Make sure that ```'default'``` is pointing to te correct dictionary:
+         ```Bash
+         DEBUG = False
+         ```
 
-    ```
-deploy_database = {
-        'ENGINE':   'django.db.backends.mysql',
-        'NAME':     ...
-        'USER':     ...,
-        'PASSWORD': ...
-}
-```
+      * You can poke at the code by running a Python shell. Enter this command at the shell prompt in the same directory as `production.py`:
 
-   a. If you're getting database errors, enter this command at the shell prompt in the same directory as ```settings.py```:
+         ```Bash
+         /opt/miniconda3/bin/python manage.py shell
+         ```
 
-    ```
-python manage.py dbshell
-```
-   If you're able to get a SQL prompt, that means Django can connect to the SQL database.
+         You can check to see if the site's code is working correctly without having debug mode on. For example, to see if the list of all apps is working,  enter this into the Python interpreter:
 
-   a. If you make changes to a Python file but you're not seeing the changes taking effect, you may have to delete all the ```.pyc``` files. To do so, type this:
+         ```Bash
+         from apps.models import App
+         App.objects.all()
+         ```
+
+      * The SQL database settings are specified by the `DATABASES` variable:
    
-    ```
-make svnclean
-```
+         ```Bash
+         DATABASES = {
+                      'default': deploy_database
+         }
+         ```
+
+         Make sure that `'default'` is pointing to to correct dictionary:
+
+         ```Bash
+         deploy_database = {
+                         'ENGINE':   'django.db.backends.mysql',
+                         'NAME':     ...
+                         'USER':     ...,
+                         'PASSWORD': ...
+         }
+         ```
+
+      * If you're getting database errors, enter this command at the shell prompt in the same directory as `production.py`:
+
+         ```Bash
+         /opt/miniconda3/bin/python manage.py dbshell
+         ```
+   
+         If you're able to get a SQL prompt, that means Django can connect to the SQL database.
+
+      * If you make changes to a Python file but you're not seeing the changes taking effect, you may have to delete all the `.pyc` files. To do so, type this:
+   
+         ```Bash
+         make clean-pyc
+         ```
 
 ## Tips
 
  * You can reindex the text search engine with this command:
- ```
-python3 manage.py rebuild_index
-```
+ 
+   ```Bash
+   /opt/miniconda3/bin/python manage.py rebuild_index
+   ```
 
  * If you edit any Python files and need it to be refreshed by Apache, you will need to remove all pyc files:
- ```
-make nopyc
-```
+ 
+   ```Bash
+   make clean-pyc
+   ```
+
 ## Debug
-```
- * Once the website is deployed in production, turn off the debug option in `settings.py` by setting `DEBUG = false` 
-```
+
+ * Once the website is deployed in production, turn off the debug option in `settings/production.py` by setting `DEBUG = false` 
