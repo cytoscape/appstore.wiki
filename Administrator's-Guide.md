@@ -13,6 +13,10 @@
   1. sudo service apache2 restart
   1. (optional) sudo service mysql restart
   1. hold breath while attempting to reloading page...
+  1. Check logs 
+     
+     * Django: `/var/www/appstore/logs/appstore.log` 
+     * Apache: `/var/www/appstore/logs/error_log`
 
 ## Search is not working...
 
