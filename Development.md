@@ -1,3 +1,11 @@
+# Development environment
+
+Easiest way to develop/improve the AppStore is to [follow these instructions](Miniconda-developer-environment)
+
+or
+
+[Click here](Vagrant-developer-environment) for instructions on how to setup a Virtual Machine running the AppStore
+
 ## Terminology
 
  * __Django app__: Django organizes websites into separate modules called apps. Each app has its own directory at the top level typically containing files like `__init__.py`, `model.py`, and `views.py`.
