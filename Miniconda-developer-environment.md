@@ -25,9 +25,6 @@ conda activate appstore
 git clone https://github.com/cytoscape/appstore.git
 cd appstore
 
-# currently these instructions only work from chrisdev branch
-git checkout chrisdev
-
 pip install -r requirements.txt
 
 # installs code coverage tool which can be invoked with 'make coverage' 
