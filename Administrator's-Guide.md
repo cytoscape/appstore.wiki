@@ -39,5 +39,10 @@ If an app page already exists for the jar submission, the new release becomes im
 
 If the app is new, the jar submission requires approval by staff. Sign in as staff, then go to the App Store site. In the user menu on the top right of the page, choose "Pending Apps". At this page, staff can approve an app. Approving an app sends an automatic email to the author and doesn't require any additional work. If the jar is not satisfactory, it can be rejected. No automatic email is sent to the author if the jar is rejected. This is because rejections happen when a jar is malformed and require an individualized email to the author.
 
+## Download Stats
+
+Go to http://apps.cytoscape.org/download/stats/ and click the Save as CSV option.
+
+
 ----
 [Another source of App Store documentation](https://github.com/cytoscape/cytoscape/wiki/Cytoscape-App-Store#site-administration)
