@@ -43,6 +43,12 @@ If the app is new, the jar submission requires approval by staff. Sign in as sta
 
 Go to http://apps.cytoscape.org/download/stats/ and click the Save as CSV option.
 
+There is also a command line admin script that generates a report. This can be run as follows:
+
+```
+# as superuser from installed location of appstore on server
+/opt/miniconda3/bin/python manage.py usagereport
+```
 
 ----
 [Another source of App Store documentation](https://github.com/cytoscape/cytoscape/wiki/Cytoscape-App-Store#site-administration)
