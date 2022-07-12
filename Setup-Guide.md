@@ -3,7 +3,7 @@
 The App Store requires the following software packages:
 
  * Python 3.7
- * Django 2.2.13
+ * Django 2.2.28
  * Whoosh 2.7.4
  * python-geoip (not sure if these is needed anymore)
  * django-social-auth 0.7.28
