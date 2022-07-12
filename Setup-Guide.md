@@ -8,6 +8,9 @@ The App Store requires the following software packages:
  * python-geoip (not sure if these is needed anymore)
  * django-social-auth 0.7.28
  * social-auth-app-django 3.1.0
+ * django-haystack 2.8.1
+ * sphinx
+ * urllib3
  * Pillow
  * gevent
  * Database Server and appropriate client (AppStore uses Mysql)
