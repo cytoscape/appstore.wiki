@@ -31,7 +31,6 @@ pip install -r requirements.txt
 pip install -y coverage
 ```
    
-**NOTE:** Currently these instructions only work on code from the `chrisdev` branch of this repo hence the `git checkout chrisdev` command above
 
 ### 3. To run unit tests invoke the following:
 
