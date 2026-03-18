@@ -15,7 +15,7 @@ coverage of this application as well as startup a development server.
 ### 1. Open a terminal and run the following to setup Anaconda/Miniconda:
 
 ```Bash
-conda create -y -n appstore python=3.7
+conda create -y -n appstore python=3.11
 conda activate appstore
 ```
 ### 2. Run the following in the same terminal:
